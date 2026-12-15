@@ -2,6 +2,10 @@
 
 This repository is for all the assignments of the GPU Computing Lab (MCC502) course at IIT Dhanbad
 
+## CUDA Reduction Benchmark
+
+The [reduction benchmark](reduction-bench/) compares shared memory and warp shuffle implementations of a parallel sum. It validates both against a CPU reference and reports the median, p95, and effective input bandwidth.
+
 ### About the Assignments
 The assignments deal with several fundamental aspects of GPU Computing and CUDA Programming
 
