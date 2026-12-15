@@ -1,6 +1,10 @@
-# GPU Programming Lab Manuals
+# GPU-LAB
 
-This repository is for all the assignments of the GPU Computing Lab (MCC502) course at IIT Dhanbad
+CUDA projects for options risk and parallel reduction, alongside the original IIT (ISM) Dhanbad GPU computing labs.
+
+## GPU Options Risk Lab
+
+The [options risk lab](options-risk/) reprices a synthetic book of European calls across spot and volatility shocks. The CUDA Monte Carlo engine estimates price and delta, checks them against CPU simulation and Black–Scholes, and reports how compute and transfer costs scale with the batch size.
 
 ## CUDA Reduction Benchmark
 

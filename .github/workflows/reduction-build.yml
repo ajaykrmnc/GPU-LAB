@@ -1,13 +1,15 @@
-name: CUDA reduction build
+name: CUDA lab build
 
 on:
   push:
     paths:
       - reduction-bench/**
+      - options-risk/**
       - .github/workflows/reduction-build.yml
   pull_request:
     paths:
       - reduction-bench/**
+      - options-risk/**
       - .github/workflows/reduction-build.yml
 
 permissions:
@@ -32,3 +34,9 @@ jobs:
           cmake --build reduction-bench/build --parallel
       - name: Run CPU reference path on the hosted runner
         run: reduction-bench/build/reduction_bench --cpu-only --elements 513
+      - name: Compile the options risk engine
+        run: |
+          cmake -S options-risk -B options-risk/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=80
+          cmake --build options-risk/build --parallel
+      - name: Check the risk book against the analytical fixture
+        run: options-risk/build/options_risk --cpu-only 32 16384 3
